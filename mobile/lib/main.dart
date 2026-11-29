@@ -5,8 +5,10 @@ import 'package:provider/provider.dart';
 import 'core/app_colors.dart';
 import 'core/app_theme.dart';
 import 'providers/business_provider.dart';
+
 import 'screens/dashboard_screen.dart';
 import 'screens/transactions_screen.dart';
+import 'screens/udhaar_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,7 +17,7 @@ Future<void> main() async {
   await business.loadData();
 
   runApp(
-    ChangeNotifierProvider(
+    ChangeNotifierProvider<BusinessProvider>(
       create: (_) => business,
       child: const BoloBusinessApp(),
     ),
@@ -59,8 +61,9 @@ class _MainScreenState extends State<MainScreen> {
           );
         },
       ),
+
       const TransactionsScreen(),
-      const PlaceholderScreen(title: 'Udhaar Manager'),
+      const UdhaarScreen(),
       const PlaceholderScreen(title: 'Inventory'),
       const PlaceholderScreen(title: 'Reports'),
     ];
@@ -74,6 +77,7 @@ class _MainScreenState extends State<MainScreen> {
             color: AppColors.navy,
           ),
         ),
+
         actions: [
           IconButton(
             onPressed: () {
@@ -87,33 +91,42 @@ class _MainScreenState extends State<MainScreen> {
           ),
         ],
       ),
+
       body: screens[selectedIndex],
+
       bottomNavigationBar: NavigationBar(
         selectedIndex: selectedIndex,
         indicatorColor: AppColors.lightGreen,
+
         onDestinationSelected: (index) {
           setState(() {
             selectedIndex = index;
           });
         },
+
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home),
             label: 'Home',
           ),
+
           NavigationDestination(
             icon: Icon(Icons.receipt_long_outlined),
             label: 'Ledger',
           ),
+
           NavigationDestination(
             icon: Icon(Icons.people_outline),
+            selectedIcon: Icon(Icons.people),
             label: 'Udhaar',
           ),
+
           NavigationDestination(
             icon: Icon(Icons.inventory_2_outlined),
             label: 'Stock',
           ),
+
           NavigationDestination(
             icon: Icon(Icons.bar_chart),
             label: 'Reports',
@@ -156,6 +169,7 @@ class VoicePage extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Bolo Assistant'),
       ),
+
       body: const Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -165,13 +179,17 @@ class VoicePage extends StatelessWidget {
               size: 100,
               color: AppColors.green,
             ),
+
             SizedBox(height: 20),
+
             Text(
               'How can I help your business?',
               style: TextStyle(fontSize: 20),
               textAlign: TextAlign.center,
             ),
+
             SizedBox(height: 10),
+
             Text('Voice integration coming soon'),
           ],
         ),
@@ -179,4 +197,3 @@ class VoicePage extends StatelessWidget {
     );
   }
 }
-

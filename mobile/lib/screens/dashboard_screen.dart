@@ -37,7 +37,8 @@ class DashboardScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Greeting
+              // GREETING
+
               const Text(
                 'Namaste! 🙏',
                 style: TextStyle(
@@ -59,7 +60,8 @@ class DashboardScreen extends StatelessWidget {
 
               const SizedBox(height: 24),
 
-              // Today's sales
+              // TODAY'S SALES
+
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(24),
@@ -103,7 +105,8 @@ class DashboardScreen extends StatelessWidget {
 
               const SizedBox(height: 24),
 
-              // Business summary cards
+              // BUSINESS SUMMARY CARDS
+
               GridView.count(
                 crossAxisCount: 2,
                 shrinkWrap: true,
@@ -132,9 +135,11 @@ class DashboardScreen extends StatelessWidget {
                         : AppColors.red,
                   ),
 
-                  const SummaryCard(
+                  SummaryCard(
                     title: 'Outstanding Udhaar',
-                    value: '₹0.00',
+                    value: currency.format(
+                      business.totalOutstandingUdhaar,
+                    ),
                     icon: Icons.people_outline,
                     color: AppColors.orange,
                   ),
@@ -150,7 +155,8 @@ class DashboardScreen extends StatelessWidget {
 
               const SizedBox(height: 30),
 
-              // Voice assistant
+              // BOLO VOICE ASSISTANT
+
               Center(
                 child: Column(
                   children: [
@@ -207,7 +213,80 @@ class DashboardScreen extends StatelessWidget {
 
               const SizedBox(height: 30),
 
-              // All-time overview
+              // UDHAAR OVERVIEW
+
+              const Text(
+                'Udhaar Overview',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.navy,
+                ),
+              ),
+
+              const SizedBox(height: 12),
+
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Column(
+                  children: [
+                    buildOverviewRow(
+                      'Total customers',
+                      business.totalCustomers.toString(),
+                      AppColors.navy,
+                    ),
+
+                    const Divider(height: 24),
+
+                    buildOverviewRow(
+                      'Customers with pending balance',
+                      business.customersWithPendingBalance
+                          .toString(),
+                      AppColors.orange,
+                    ),
+
+                    const Divider(height: 24),
+
+                    buildOverviewRow(
+                      'Credit given today',
+                      currency.format(
+                        business.creditGivenToday,
+                      ),
+                      AppColors.red,
+                    ),
+
+                    const Divider(height: 24),
+
+                    buildOverviewRow(
+                      'Recovered today',
+                      currency.format(
+                        business.recoveredToday,
+                      ),
+                      AppColors.green,
+                    ),
+
+                    const Divider(height: 24),
+
+                    buildOverviewRow(
+                      'Total outstanding',
+                      currency.format(
+                        business.totalOutstandingUdhaar,
+                      ),
+                      AppColors.orange,
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 30),
+
+              // BUSINESS OVERVIEW
+
               const Text(
                 'Business Overview',
                 style: TextStyle(
@@ -230,7 +309,9 @@ class DashboardScreen extends StatelessWidget {
                   children: [
                     buildOverviewRow(
                       'All-time sales',
-                      currency.format(business.allTimeSales),
+                      currency.format(
+                        business.allTimeSales,
+                      ),
                       AppColors.green,
                     ),
 
@@ -238,7 +319,9 @@ class DashboardScreen extends StatelessWidget {
 
                     buildOverviewRow(
                       'All-time expenses',
-                      currency.format(business.allTimeExpenses),
+                      currency.format(
+                        business.allTimeExpenses,
+                      ),
                       AppColors.red,
                     ),
 
@@ -255,7 +338,8 @@ class DashboardScreen extends StatelessWidget {
 
               const SizedBox(height: 30),
 
-              // Recent transactions
+              // RECENT TRANSACTIONS
+
               const Text(
                 'Recent Transactions',
                 style: TextStyle(
@@ -384,6 +468,8 @@ class DashboardScreen extends StatelessWidget {
             ),
           ),
         ),
+
+        const SizedBox(width: 12),
 
         Text(
           value,
