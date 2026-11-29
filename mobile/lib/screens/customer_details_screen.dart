@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
@@ -11,10 +10,7 @@ import '../providers/business_provider.dart';
 class CustomerDetailsScreen extends StatelessWidget {
   final String customerId;
 
-  const CustomerDetailsScreen({
-    super.key,
-    required this.customerId,
-  });
+  const CustomerDetailsScreen({super.key, required this.customerId});
 
   @override
   Widget build(BuildContext context) {
@@ -30,23 +26,17 @@ class CustomerDetailsScreen extends StatelessWidget {
     if (customer == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const Center(
-          child: Text('Customer not found'),
-        ),
+        body: const Center(child: Text('Customer not found')),
       );
     }
 
-    final balance =
-        business.getCustomerBalance(customerId);
+    final balance = business.getCustomerBalance(customerId);
 
-    final totalCredit =
-        business.getCustomerTotalCredit(customerId);
+    final totalCredit = business.getCustomerTotalCredit(customerId);
 
-    final totalRepaid =
-        business.getCustomerTotalRepayments(customerId);
+    final totalRepaid = business.getCustomerTotalRepayments(customerId);
 
-    final history =
-        business.getCustomerTransactions(customerId);
+    final history = business.getCustomerTransactions(customerId);
 
     return Scaffold(
       appBar: AppBar(
@@ -57,9 +47,7 @@ class CustomerDetailsScreen extends StatelessWidget {
             onPressed: () {
               showDialog(
                 context: context,
-                builder: (_) => CustomerFormDialog(
-                  customer: customer,
-                ),
+                builder: (_) => CustomerFormDialog(customer: customer),
               );
             },
           ),
@@ -100,9 +88,7 @@ class CustomerDetailsScreen extends StatelessWidget {
             Text(
               customer.phone,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: AppColors.textLight,
-              ),
+              style: const TextStyle(color: AppColors.textLight),
             ),
 
           const SizedBox(height: 24),
@@ -134,9 +120,7 @@ class CustomerDetailsScreen extends StatelessWidget {
                 const SizedBox(height: 8),
 
                 Text(
-                  balance > 0
-                      ? 'Payment pending'
-                      : 'Fully settled',
+                  balance > 0 ? 'Payment pending' : 'Fully settled',
                   style: TextStyle(
                     color: balance > 0
                         ? Colors.orangeAccent
@@ -179,9 +163,7 @@ class CustomerDetailsScreen extends StatelessWidget {
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.red,
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 16,
-                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
                   onPressed: () {
                     showDialog(
@@ -203,9 +185,7 @@ class CustomerDetailsScreen extends StatelessWidget {
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.green,
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 16,
-                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
                   onPressed: balance <= 0
                       ? null
@@ -241,18 +221,13 @@ class CustomerDetailsScreen extends StatelessWidget {
           if (history.isEmpty)
             const Padding(
               padding: EdgeInsets.all(24),
-              child: Center(
-                child: Text('No Udhaar transactions yet'),
-              ),
+              child: Center(child: Text('No Udhaar transactions yet')),
             )
           else
             ...history.map((transaction) {
-              final isCredit = transaction.type ==
-                  UdhaarTransactionType.credit;
+              final isCredit = transaction.type == UdhaarTransactionType.credit;
 
-              final color = isCredit
-                  ? AppColors.red
-                  : AppColors.green;
+              final color = isCredit ? AppColors.red : AppColors.green;
 
               return Card(
                 color: Colors.white,
@@ -262,18 +237,14 @@ class CustomerDetailsScreen extends StatelessWidget {
                   leading: CircleAvatar(
                     backgroundColor: color.withAlpha(25),
                     child: Icon(
-                      isCredit
-                          ? Icons.arrow_upward
-                          : Icons.arrow_downward,
+                      isCredit ? Icons.arrow_upward : Icons.arrow_downward,
                       color: color,
                     ),
                   ),
 
                   title: Text(
                     transaction.description,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
 
                   subtitle: Text(
@@ -284,10 +255,7 @@ class CustomerDetailsScreen extends StatelessWidget {
                   trailing: Text(
                     '${isCredit ? "+" : "-"}'
                     '${currency.format(transaction.amount)}',
-                    style: TextStyle(
-                      color: color,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(color: color, fontWeight: FontWeight.bold),
                   ),
                 ),
               );
@@ -297,11 +265,7 @@ class CustomerDetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget buildAmountCard(
-    String title,
-    String amount,
-    Color color,
-  ) {
+  Widget buildAmountCard(String title, String amount, Color color) {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -310,12 +274,7 @@ class CustomerDetailsScreen extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Text(
-            title,
-            style: const TextStyle(
-              color: AppColors.textLight,
-            ),
-          ),
+          Text(title, style: const TextStyle(color: AppColors.textLight)),
 
           const SizedBox(height: 8),
 
@@ -343,18 +302,13 @@ class CustomerDetailsScreen extends StatelessWidget {
 class CustomerFormDialog extends StatefulWidget {
   final Customer? customer;
 
-  const CustomerFormDialog({
-    super.key,
-    this.customer,
-  });
+  const CustomerFormDialog({super.key, this.customer});
 
   @override
-  State<CustomerFormDialog> createState() =>
-      _CustomerFormDialogState();
+  State<CustomerFormDialog> createState() => _CustomerFormDialogState();
 }
 
-class _CustomerFormDialogState
-    extends State<CustomerFormDialog> {
+class _CustomerFormDialogState extends State<CustomerFormDialog> {
   final formKey = GlobalKey<FormState>();
 
   late final TextEditingController nameController;
@@ -367,13 +321,9 @@ class _CustomerFormDialogState
   void initState() {
     super.initState();
 
-    nameController = TextEditingController(
-      text: widget.customer?.name ?? '',
-    );
+    nameController = TextEditingController(text: widget.customer?.name ?? '');
 
-    phoneController = TextEditingController(
-      text: widget.customer?.phone ?? '',
-    );
+    phoneController = TextEditingController(text: widget.customer?.phone ?? '');
   }
 
   @override
@@ -425,11 +375,7 @@ class _CustomerFormDialogState
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(
-        widget.customer == null
-            ? 'Add Customer'
-            : 'Edit Customer',
-      ),
+      title: Text(widget.customer == null ? 'Add Customer' : 'Edit Customer'),
 
       content: SingleChildScrollView(
         child: Form(
@@ -446,8 +392,7 @@ class _CustomerFormDialogState
                   border: OutlineInputBorder(),
                 ),
                 validator: (value) {
-                  if (value == null ||
-                      value.trim().isEmpty) {
+                  if (value == null || value.trim().isEmpty) {
                     return 'Enter customer name';
                   }
 
@@ -473,9 +418,7 @@ class _CustomerFormDialogState
                   padding: const EdgeInsets.only(top: 12),
                   child: Text(
                     errorMessage!,
-                    style: const TextStyle(
-                      color: AppColors.red,
-                    ),
+                    style: const TextStyle(color: AppColors.red),
                   ),
                 ),
             ],
@@ -485,9 +428,7 @@ class _CustomerFormDialogState
 
       actions: [
         TextButton(
-          onPressed: saving
-              ? null
-              : () => Navigator.pop(context),
+          onPressed: saving ? null : () => Navigator.pop(context),
           child: const Text('Cancel'),
         ),
 
@@ -515,12 +456,10 @@ class UdhaarEntryDialog extends StatefulWidget {
   });
 
   @override
-  State<UdhaarEntryDialog> createState() =>
-      _UdhaarEntryDialogState();
+  State<UdhaarEntryDialog> createState() => _UdhaarEntryDialogState();
 }
 
-class _UdhaarEntryDialogState
-    extends State<UdhaarEntryDialog> {
+class _UdhaarEntryDialogState extends State<UdhaarEntryDialog> {
   final formKey = GlobalKey<FormState>();
 
   final amountController = TextEditingController();
@@ -529,8 +468,7 @@ class _UdhaarEntryDialogState
   bool saving = false;
   String? errorMessage;
 
-  bool get isCredit =>
-      widget.type == UdhaarTransactionType.credit;
+  bool get isCredit => widget.type == UdhaarTransactionType.credit;
 
   @override
   void dispose() {
@@ -550,14 +488,12 @@ class _UdhaarEntryDialogState
     });
 
     try {
-      await context
-          .read<BusinessProvider>()
-          .addUdhaarTransaction(
-            customerId: widget.customerId,
-            amount: double.parse(amountController.text),
-            description: descriptionController.text,
-            type: widget.type,
-          );
+      await context.read<BusinessProvider>().addUdhaarTransaction(
+        customerId: widget.customerId,
+        amount: double.parse(amountController.text),
+        description: descriptionController.text,
+        type: widget.type,
+      );
 
       if (mounted) {
         Navigator.pop(context);
@@ -578,9 +514,7 @@ class _UdhaarEntryDialogState
   Widget build(BuildContext context) {
     final business = context.watch<BusinessProvider>();
 
-    final balance = business.getCustomerBalance(
-      widget.customerId,
-    );
+    final balance = business.getCustomerBalance(widget.customerId);
 
     final currency = NumberFormat.currency(
       locale: 'en_IN',
@@ -589,9 +523,7 @@ class _UdhaarEntryDialogState
     );
 
     return AlertDialog(
-      title: Text(
-        isCredit ? 'Add Credit' : 'Record Repayment',
-      ),
+      title: Text(isCredit ? 'Add Credit' : 'Record Repayment'),
 
       content: SingleChildScrollView(
         child: Form(
@@ -614,8 +546,7 @@ class _UdhaarEntryDialogState
               TextFormField(
                 controller: amountController,
                 enabled: !saving,
-                keyboardType:
-                    const TextInputType.numberWithOptions(
+                keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
 
@@ -626,9 +557,7 @@ class _UdhaarEntryDialogState
                 ),
 
                 validator: (value) {
-                  final amount = double.tryParse(
-                    value ?? '',
-                  );
+                  final amount = double.tryParse(value ?? '');
 
                   if (amount == null ||
                       !amount.isFinite ||
@@ -637,10 +566,7 @@ class _UdhaarEntryDialogState
                     return 'Enter a valid amount';
                   }
 
-                  if ((amount * 100 -
-                              (amount * 100).round())
-                          .abs() >
-                      0.00001) {
+                  if ((amount * 100 - (amount * 100).round()).abs() > 0.00001) {
                     return 'Use at most 2 decimal places';
                   }
 
@@ -657,8 +583,7 @@ class _UdhaarEntryDialogState
                   onPressed: saving
                       ? null
                       : () {
-                          amountController.text =
-                              balance.toStringAsFixed(2);
+                          amountController.text = balance.toStringAsFixed(2);
                         },
                   child: const Text('Pay Full Balance'),
                 ),
@@ -683,9 +608,7 @@ class _UdhaarEntryDialogState
                   padding: const EdgeInsets.only(top: 12),
                   child: Text(
                     errorMessage!,
-                    style: const TextStyle(
-                      color: AppColors.red,
-                    ),
+                    style: const TextStyle(color: AppColors.red),
                   ),
                 ),
             ],
@@ -695,25 +618,21 @@ class _UdhaarEntryDialogState
 
       actions: [
         TextButton(
-          onPressed: saving
-              ? null
-              : () => Navigator.pop(context),
+          onPressed: saving ? null : () => Navigator.pop(context),
           child: const Text('Cancel'),
         ),
 
         FilledButton(
           style: FilledButton.styleFrom(
-            backgroundColor: isCredit
-                ? AppColors.red
-                : AppColors.green,
+            backgroundColor: isCredit ? AppColors.red : AppColors.green,
           ),
           onPressed: saving ? null : saveEntry,
           child: Text(
             saving
                 ? 'Saving...'
                 : isCredit
-                    ? 'Add Credit'
-                    : 'Record Payment',
+                ? 'Add Credit'
+                : 'Record Payment',
           ),
         ),
       ],

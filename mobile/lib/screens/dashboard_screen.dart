@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
@@ -11,10 +10,7 @@ import '../models/transaction.dart';
 class DashboardScreen extends StatelessWidget {
   final VoidCallback onVoiceTap;
 
-  const DashboardScreen({
-    super.key,
-    required this.onVoiceTap,
-  });
+  const DashboardScreen({super.key, required this.onVoiceTap});
 
   @override
   Widget build(BuildContext context) {
@@ -27,9 +23,7 @@ class DashboardScreen extends StatelessWidget {
         );
 
         if (business.isLoading) {
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
+          return const Center(child: CircularProgressIndicator());
         }
 
         return SingleChildScrollView(
@@ -52,16 +46,12 @@ class DashboardScreen extends StatelessWidget {
 
               const Text(
                 "Let's manage your business today.",
-                style: TextStyle(
-                  color: AppColors.textLight,
-                  fontSize: 15,
-                ),
+                style: TextStyle(color: AppColors.textLight, fontSize: 15),
               ),
 
               const SizedBox(height: 24),
 
               // TODAY'S SALES
-
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(24),
@@ -74,10 +64,7 @@ class DashboardScreen extends StatelessWidget {
                   children: [
                     const Text(
                       "Today's Sales",
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 16,
-                      ),
+                      style: TextStyle(color: Colors.white70, fontSize: 16),
                     ),
 
                     const SizedBox(height: 10),
@@ -95,9 +82,7 @@ class DashboardScreen extends StatelessWidget {
 
                     Text(
                       '${business.todayTransactions.length} transactions today',
-                      style: const TextStyle(
-                        color: Color(0xFF86EFAC),
-                      ),
+                      style: const TextStyle(color: Color(0xFF86EFAC)),
                     ),
                   ],
                 ),
@@ -106,7 +91,6 @@ class DashboardScreen extends StatelessWidget {
               const SizedBox(height: 24),
 
               // BUSINESS SUMMARY CARDS
-
               GridView.count(
                 crossAxisCount: 2,
                 shrinkWrap: true,
@@ -117,18 +101,14 @@ class DashboardScreen extends StatelessWidget {
                 children: [
                   SummaryCard(
                     title: 'Expenses',
-                    value: currency.format(
-                      business.totalExpenses,
-                    ),
+                    value: currency.format(business.totalExpenses),
                     icon: Icons.account_balance_wallet_outlined,
                     color: AppColors.red,
                   ),
 
                   SummaryCard(
                     title: 'Cash Surplus',
-                    value: currency.format(
-                      business.cashSurplus,
-                    ),
+                    value: currency.format(business.cashSurplus),
                     icon: Icons.trending_up,
                     color: business.cashSurplus >= 0
                         ? AppColors.green
@@ -137,9 +117,7 @@ class DashboardScreen extends StatelessWidget {
 
                   SummaryCard(
                     title: 'Outstanding Udhaar',
-                    value: currency.format(
-                      business.totalOutstandingUdhaar,
-                    ),
+                    value: currency.format(business.totalOutstandingUdhaar),
                     icon: Icons.people_outline,
                     color: AppColors.orange,
                   ),
@@ -156,7 +134,6 @@ class DashboardScreen extends StatelessWidget {
               const SizedBox(height: 30),
 
               // BOLO VOICE ASSISTANT
-
               Center(
                 child: Column(
                   children: [
@@ -203,9 +180,7 @@ class DashboardScreen extends StatelessWidget {
 
                     const Text(
                       'বাংলা • हिंदी • English',
-                      style: TextStyle(
-                        color: AppColors.textLight,
-                      ),
+                      style: TextStyle(color: AppColors.textLight),
                     ),
                   ],
                 ),
@@ -214,7 +189,6 @@ class DashboardScreen extends StatelessWidget {
               const SizedBox(height: 30),
 
               // UDHAAR OVERVIEW
-
               const Text(
                 'Udhaar Overview',
                 style: TextStyle(
@@ -245,8 +219,7 @@ class DashboardScreen extends StatelessWidget {
 
                     buildOverviewRow(
                       'Customers with pending balance',
-                      business.customersWithPendingBalance
-                          .toString(),
+                      business.customersWithPendingBalance.toString(),
                       AppColors.orange,
                     ),
 
@@ -254,9 +227,7 @@ class DashboardScreen extends StatelessWidget {
 
                     buildOverviewRow(
                       'Credit given today',
-                      currency.format(
-                        business.creditGivenToday,
-                      ),
+                      currency.format(business.creditGivenToday),
                       AppColors.red,
                     ),
 
@@ -264,9 +235,7 @@ class DashboardScreen extends StatelessWidget {
 
                     buildOverviewRow(
                       'Recovered today',
-                      currency.format(
-                        business.recoveredToday,
-                      ),
+                      currency.format(business.recoveredToday),
                       AppColors.green,
                     ),
 
@@ -274,9 +243,7 @@ class DashboardScreen extends StatelessWidget {
 
                     buildOverviewRow(
                       'Total outstanding',
-                      currency.format(
-                        business.totalOutstandingUdhaar,
-                      ),
+                      currency.format(business.totalOutstandingUdhaar),
                       AppColors.orange,
                     ),
                   ],
@@ -286,7 +253,6 @@ class DashboardScreen extends StatelessWidget {
               const SizedBox(height: 30),
 
               // BUSINESS OVERVIEW
-
               const Text(
                 'Business Overview',
                 style: TextStyle(
@@ -309,9 +275,7 @@ class DashboardScreen extends StatelessWidget {
                   children: [
                     buildOverviewRow(
                       'All-time sales',
-                      currency.format(
-                        business.allTimeSales,
-                      ),
+                      currency.format(business.allTimeSales),
                       AppColors.green,
                     ),
 
@@ -319,9 +283,7 @@ class DashboardScreen extends StatelessWidget {
 
                     buildOverviewRow(
                       'All-time expenses',
-                      currency.format(
-                        business.allTimeExpenses,
-                      ),
+                      currency.format(business.allTimeExpenses),
                       AppColors.red,
                     ),
 
@@ -339,7 +301,6 @@ class DashboardScreen extends StatelessWidget {
               const SizedBox(height: 30),
 
               // RECENT TRANSACTIONS
-
               const Text(
                 'Recent Transactions',
                 style: TextStyle(
@@ -371,9 +332,7 @@ class DashboardScreen extends StatelessWidget {
 
                       Text(
                         'No transactions yet',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: TextStyle(fontWeight: FontWeight.bold),
                       ),
 
                       SizedBox(height: 6),
@@ -381,68 +340,57 @@ class DashboardScreen extends StatelessWidget {
                       Text(
                         'Record your first sale in the Ledger.',
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppColors.textLight,
-                        ),
+                        style: TextStyle(color: AppColors.textLight),
                       ),
                     ],
                   ),
                 )
               else
-                ...business.transactions.take(5).map(
-                  (transaction) {
-                    final isSale =
-                        transaction.type == TransactionType.sale;
+                ...business.transactions.take(5).map((transaction) {
+                  final isSale = transaction.type == TransactionType.sale;
 
-                    final color = isSale
-                        ? AppColors.green
-                        : AppColors.red;
+                  final color = isSale ? AppColors.green : AppColors.red;
 
-                    return Card(
-                      color: Colors.white,
-                      margin: const EdgeInsets.only(bottom: 10),
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: ListTile(
-                        contentPadding: const EdgeInsets.all(12),
+                  return Card(
+                    color: Colors.white,
+                    margin: const EdgeInsets.only(bottom: 10),
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.all(12),
 
-                        leading: CircleAvatar(
-                          backgroundColor: color.withAlpha(25),
-                          child: Icon(
-                            isSale
-                                ? Icons.arrow_downward
-                                : Icons.arrow_upward,
-                            color: color,
-                          ),
-                        ),
-
-                        title: Text(
-                          transaction.title,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-
-                        subtitle: Text(
-                          '${isSale ? "Sale" : "Expense"} • '
-                          '${DateFormat("dd MMM, hh:mm a").format(transaction.date.toLocal())}',
-                        ),
-
-                        trailing: Text(
-                          '${isSale ? "+" : "-"}'
-                          '${currency.format(transaction.amount)}',
-                          style: TextStyle(
-                            color: color,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 15,
-                          ),
+                      leading: CircleAvatar(
+                        backgroundColor: color.withAlpha(25),
+                        child: Icon(
+                          isSale ? Icons.arrow_downward : Icons.arrow_upward,
+                          color: color,
                         ),
                       ),
-                    );
-                  },
-                ),
+
+                      title: Text(
+                        transaction.title,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+
+                      subtitle: Text(
+                        '${isSale ? "Sale" : "Expense"} • '
+                        '${DateFormat("dd MMM, hh:mm a").format(transaction.date.toLocal())}',
+                      ),
+
+                      trailing: Text(
+                        '${isSale ? "+" : "-"}'
+                        '${currency.format(transaction.amount)}',
+                        style: TextStyle(
+                          color: color,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                        ),
+                      ),
+                    ),
+                  );
+                }),
 
               const SizedBox(height: 24),
             ],
@@ -452,20 +400,13 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget buildOverviewRow(
-    String label,
-    String value,
-    Color color,
-  ) {
+  Widget buildOverviewRow(String label, String value, Color color) {
     return Row(
       children: [
         Expanded(
           child: Text(
             label,
-            style: const TextStyle(
-              color: AppColors.textLight,
-              fontSize: 14,
-            ),
+            style: const TextStyle(color: AppColors.textLight, fontSize: 14),
           ),
         ),
 

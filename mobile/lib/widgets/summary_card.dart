@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import '../core/app_colors.dart';
 
 class SummaryCard extends StatelessWidget {
@@ -39,10 +39,7 @@ class SummaryCard extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             title,
-            style: const TextStyle(
-              color: AppColors.textLight,
-              fontSize: 13,
-            ),
+            style: const TextStyle(color: AppColors.textLight, fontSize: 13),
           ),
           const SizedBox(height: 5),
           Text(

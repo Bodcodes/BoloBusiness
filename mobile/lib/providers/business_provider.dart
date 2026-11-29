@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 
@@ -22,8 +21,7 @@ class BusinessProvider extends ChangeNotifier {
   List<BusinessTransaction> get transactions =>
       List.unmodifiable(_transactions);
 
-  List<Customer> get customers =>
-      List.unmodifiable(_customers);
+  List<Customer> get customers => List.unmodifiable(_customers);
 
   List<UdhaarTransaction> get udhaarTransactions =>
       List.unmodifiable(_udhaarTransactions);
@@ -37,27 +35,18 @@ class BusinessProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      _transactions =
-          await _database.loadTransactions();
+      _transactions = await _database.loadTransactions();
 
-      _customers =
-          await _database.loadCustomers();
+      _customers = await _database.loadCustomers();
 
-      _udhaarTransactions =
-          await _database.loadUdhaarTransactions();
+      _udhaarTransactions = await _database.loadUdhaarTransactions();
 
-      _transactions.sort(
-        (a, b) => b.date.compareTo(a.date),
-      );
+      _transactions.sort((a, b) => b.date.compareTo(a.date));
 
-      _udhaarTransactions.sort(
-        (a, b) => b.date.compareTo(a.date),
-      );
+      _udhaarTransactions.sort((a, b) => b.date.compareTo(a.date));
 
       _customers.sort(
-        (a, b) => a.name.toLowerCase().compareTo(
-          b.name.toLowerCase(),
-        ),
+        (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
       );
     } finally {
       _isLoading = false;
@@ -87,23 +76,16 @@ class BusinessProvider extends ChangeNotifier {
   double get totalSales {
     return todayTransactions
         .where((t) => t.type == TransactionType.sale)
-        .fold<double>(
-          0.0,
-          (sum, t) => sum + t.amount,
-        );
+        .fold<double>(0.0, (sum, t) => sum + t.amount);
   }
 
   double get totalExpenses {
     return todayTransactions
         .where((t) => t.type == TransactionType.expense)
-        .fold<double>(
-          0.0,
-          (sum, t) => sum + t.amount,
-        );
+        .fold<double>(0.0, (sum, t) => sum + t.amount);
   }
 
-  double get cashSurplus =>
-      totalSales - totalExpenses;
+  double get cashSurplus => totalSales - totalExpenses;
 
   double get allTimeSales {
     return _transactions
@@ -122,9 +104,7 @@ class BusinessProvider extends ChangeNotifier {
     required double amount,
     required TransactionType type,
   }) async {
-    if (title.trim().isEmpty ||
-        !amount.isFinite ||
-        amount <= 0) {
+    if (title.trim().isEmpty || !amount.isFinite || amount <= 0) {
       throw ArgumentError('Invalid transaction');
     }
 
@@ -136,10 +116,7 @@ class BusinessProvider extends ChangeNotifier {
       date: DateTime.now(),
     );
 
-    final updated = [
-      transaction,
-      ..._transactions,
-    ];
+    final updated = [transaction, ..._transactions];
 
     await _database.saveTransactions(updated);
 
@@ -148,9 +125,7 @@ class BusinessProvider extends ChangeNotifier {
   }
 
   Future<void> deleteTransaction(String id) async {
-    final updated = _transactions
-        .where((t) => t.id != id)
-        .toList();
+    final updated = _transactions.where((t) => t.id != id).toList();
 
     await _database.saveTransactions(updated);
 
@@ -164,9 +139,7 @@ class BusinessProvider extends ChangeNotifier {
     required double amount,
     required TransactionType type,
   }) async {
-    if (title.trim().isEmpty ||
-        !amount.isFinite ||
-        amount <= 0) {
+    if (title.trim().isEmpty || !amount.isFinite || amount <= 0) {
       throw ArgumentError('Invalid transaction');
     }
 
@@ -218,17 +191,12 @@ class BusinessProvider extends ChangeNotifier {
     }
 
     return _customers.where((customer) {
-      return customer.name
-              .toLowerCase()
-              .contains(search) ||
+      return customer.name.toLowerCase().contains(search) ||
           customer.phone.contains(search);
     }).toList();
   }
 
-  Future<void> addCustomer({
-    required String name,
-    String phone = '',
-  }) async {
+  Future<void> addCustomer({required String name, String phone = ''}) async {
     if (name.trim().isEmpty) {
       throw ArgumentError('Customer name is required');
     }
@@ -247,15 +215,10 @@ class BusinessProvider extends ChangeNotifier {
         createdAt: DateTime.now(),
       );
 
-      final updated = [
-        ..._customers,
-        customer,
-      ];
+      final updated = [..._customers, customer];
 
       updated.sort(
-        (a, b) => a.name.toLowerCase().compareTo(
-          b.name.toLowerCase(),
-        ),
+        (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
       );
 
       await _database.saveCustomers(updated);
@@ -301,9 +264,7 @@ class BusinessProvider extends ChangeNotifier {
       }).toList();
 
       updated.sort(
-        (a, b) => a.name.toLowerCase().compareTo(
-          b.name.toLowerCase(),
-        ),
+        (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
       );
 
       await _database.saveCustomers(updated);
@@ -323,9 +284,7 @@ class BusinessProvider extends ChangeNotifier {
     return (amount * 100).round();
   }
 
-  List<UdhaarTransaction> getCustomerTransactions(
-    String customerId,
-  ) {
+  List<UdhaarTransaction> getCustomerTransactions(String customerId) {
     return _udhaarTransactions
         .where((t) => t.customerId == customerId)
         .toList();
@@ -333,33 +292,22 @@ class BusinessProvider extends ChangeNotifier {
 
   double getCustomerTotalCredit(String customerId) {
     final paise = getCustomerTransactions(customerId)
-        .where(
-          (t) => t.type == UdhaarTransactionType.credit,
-        )
-        .fold<int>(
-          0,
-          (sum, t) => sum + _toPaise(t.amount),
-        );
+        .where((t) => t.type == UdhaarTransactionType.credit)
+        .fold<int>(0, (sum, t) => sum + _toPaise(t.amount));
 
     return paise / 100;
   }
 
   double getCustomerTotalRepayments(String customerId) {
     final paise = getCustomerTransactions(customerId)
-        .where(
-          (t) => t.type == UdhaarTransactionType.repayment,
-        )
-        .fold<int>(
-          0,
-          (sum, t) => sum + _toPaise(t.amount),
-        );
+        .where((t) => t.type == UdhaarTransactionType.repayment)
+        .fold<int>(0, (sum, t) => sum + _toPaise(t.amount));
 
     return paise / 100;
   }
 
   double getCustomerBalance(String customerId) {
-    final paise = getCustomerTransactions(customerId)
-        .fold<int>(0, (sum, t) {
+    final paise = getCustomerTransactions(customerId).fold<int>(0, (sum, t) {
       final amount = _toPaise(t.amount);
 
       return t.type == UdhaarTransactionType.credit
@@ -373,8 +321,7 @@ class BusinessProvider extends ChangeNotifier {
   double get totalOutstandingUdhaar {
     final paise = _customers.fold<int>(
       0,
-      (sum, customer) =>
-          sum + _toPaise(getCustomerBalance(customer.id)),
+      (sum, customer) => sum + _toPaise(getCustomerBalance(customer.id)),
     );
 
     return paise / 100;
@@ -389,14 +336,9 @@ class BusinessProvider extends ChangeNotifier {
   double get recoveredToday {
     final paise = _udhaarTransactions
         .where((t) {
-          return t.type ==
-                  UdhaarTransactionType.repayment &&
-              isToday(t.date);
+          return t.type == UdhaarTransactionType.repayment && isToday(t.date);
         })
-        .fold<int>(
-          0,
-          (sum, t) => sum + _toPaise(t.amount),
-        );
+        .fold<int>(0, (sum, t) => sum + _toPaise(t.amount));
 
     return paise / 100;
   }
@@ -404,14 +346,9 @@ class BusinessProvider extends ChangeNotifier {
   double get creditGivenToday {
     final paise = _udhaarTransactions
         .where((t) {
-          return t.type ==
-                  UdhaarTransactionType.credit &&
-              isToday(t.date);
+          return t.type == UdhaarTransactionType.credit && isToday(t.date);
         })
-        .fold<int>(
-          0,
-          (sum, t) => sum + _toPaise(t.amount),
-        );
+        .fold<int>(0, (sum, t) => sum + _toPaise(t.amount));
 
     return paise / 100;
   }
@@ -440,19 +377,14 @@ class BusinessProvider extends ChangeNotifier {
       throw ArgumentError('Customer not found');
     }
 
-    if (!amount.isFinite ||
-        amount <= 0 ||
-        amount > 1000000000) {
+    if (!amount.isFinite || amount <= 0 || amount > 1000000000) {
       throw ArgumentError('Enter a valid amount');
     }
 
     final paise = _toPaise(amount);
 
-    if (paise <= 0 ||
-        (amount * 100 - paise).abs() > 0.00001) {
-      throw ArgumentError(
-        'Amount must have at most two decimal places',
-      );
+    if (paise <= 0 || (amount * 100 - paise).abs() > 0.00001) {
+      throw ArgumentError('Amount must have at most two decimal places');
     }
 
     if (_udhaarSaving) {
@@ -463,14 +395,10 @@ class BusinessProvider extends ChangeNotifier {
 
     try {
       if (type == UdhaarTransactionType.repayment) {
-        final balance = _toPaise(
-          getCustomerBalance(customerId),
-        );
+        final balance = _toPaise(getCustomerBalance(customerId));
 
         if (paise > balance) {
-          throw ArgumentError(
-            'Repayment cannot exceed outstanding balance',
-          );
+          throw ArgumentError('Repayment cannot exceed outstanding balance');
         }
       }
 
@@ -480,17 +408,14 @@ class BusinessProvider extends ChangeNotifier {
         amount: paise / 100,
         description: description.trim().isEmpty
             ? type == UdhaarTransactionType.credit
-                ? 'Credit purchase'
-                : 'Repayment received'
+                  ? 'Credit purchase'
+                  : 'Repayment received'
             : description.trim(),
         type: type,
         date: DateTime.now(),
       );
 
-      final updated = [
-        transaction,
-        ..._udhaarTransactions,
-      ];
+      final updated = [transaction, ..._udhaarTransactions];
 
       await _database.saveUdhaarTransactions(updated);
 

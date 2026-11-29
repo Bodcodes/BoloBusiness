@@ -1,4 +1,3 @@
-
 enum TransactionType { sale, expense }
 
 class BusinessTransaction {
@@ -26,9 +25,7 @@ class BusinessTransaction {
     };
   }
 
-  factory BusinessTransaction.fromJson(
-    Map<String, dynamic> json,
-  ) {
+  factory BusinessTransaction.fromJson(Map<String, dynamic> json) {
     return BusinessTransaction(
       id: json['id'],
       title: json['title'],

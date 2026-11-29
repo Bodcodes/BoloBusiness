@@ -1,8 +1,4 @@
-
-enum UdhaarTransactionType {
-  credit,
-  repayment,
-}
+enum UdhaarTransactionType { credit, repayment }
 
 class UdhaarTransaction {
   final String id;
@@ -32,17 +28,13 @@ class UdhaarTransaction {
     };
   }
 
-  factory UdhaarTransaction.fromJson(
-    Map<String, dynamic> json,
-  ) {
+  factory UdhaarTransaction.fromJson(Map<String, dynamic> json) {
     return UdhaarTransaction(
       id: json['id'],
       customerId: json['customerId'],
       amount: (json['amount'] as num).toDouble(),
       description: json['description'],
-      type: UdhaarTransactionType.values.byName(
-        json['type'],
-      ),
+      type: UdhaarTransactionType.values.byName(json['type']),
       date: DateTime.parse(json['date']),
     );
   }
