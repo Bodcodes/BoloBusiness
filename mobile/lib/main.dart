@@ -4,13 +4,10 @@ import 'package:provider/provider.dart';
 import 'core/app_colors.dart';
 import 'core/app_theme.dart';
 
-// PROVIDERS
-
 import 'providers/business_provider.dart';
 import 'providers/inventory_provider.dart';
 import 'providers/reports_provider.dart';
-
-// SCREENS
+import 'providers/voice_provider.dart';
 
 import 'screens/dashboard_screen.dart';
 import 'screens/transactions_screen.dart';
@@ -18,19 +15,15 @@ import 'screens/udhaar_screen.dart';
 import 'screens/inventory_screen.dart';
 import 'screens/notifications_screen.dart';
 import 'screens/reports_screen.dart';
-
-// WIDGETS
+import 'screens/voice_screen.dart';
 
 import 'widgets/dashboard_report_card.dart';
-
-// =====================================
-// APPLICATION INITIALIZATION
-// =====================================
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   final business = BusinessProvider();
+
   final inventory = InventoryProvider();
 
   await Future.wait([business.loadData(), inventory.loadData()]);
@@ -54,10 +47,6 @@ Future<void> main() async {
   );
 }
 
-// =====================================
-// MAIN APPLICATION
-// =====================================
-
 class BoloBusinessApp extends StatelessWidget {
   const BoloBusinessApp({super.key});
 
@@ -75,10 +64,6 @@ class BoloBusinessApp extends StatelessWidget {
   }
 }
 
-// =====================================
-// MAIN SCREEN
-// =====================================
-
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
@@ -88,10 +73,6 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int selectedIndex = 0;
-
-  // =====================================
-  // TAB NAVIGATION
-  // =====================================
 
   void changeTab(int index) {
     if (index == 4) {
@@ -103,24 +84,34 @@ class _MainScreenState extends State<MainScreen> {
     });
   }
 
-  // =====================================
-  // OPEN VOICE ASSISTANT
-  // =====================================
+  Future<void> openVoiceAssistant() async {
+    final voice = VoiceProvider();
 
-  void openVoiceAssistant() {
-    Navigator.push(
+    await voice.loadPreferences();
+
+    if (!mounted) {
+      voice.dispose();
+
+      return;
+    }
+
+    await Navigator.push<void>(
       context,
-      MaterialPageRoute(builder: (_) => const VoicePage()),
+
+      MaterialPageRoute(
+        builder: (_) => ChangeNotifierProvider<VoiceProvider>(
+          create: (_) => voice,
+
+          child: const VoiceScreen(),
+        ),
+      ),
     );
   }
-
-  // =====================================
-  // OPEN NOTIFICATIONS
-  // =====================================
 
   void openNotifications() {
     Navigator.push(
       context,
+
       MaterialPageRoute(builder: (_) => const NotificationsScreen()),
     );
   }
@@ -129,13 +120,7 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     final inventory = context.watch<InventoryProvider>();
 
-    // =====================================
-    // APPLICATION SCREENS
-    // =====================================
-
     final screens = <Widget>[
-      // HOME DASHBOARD
-
       Column(
         children: [
           Expanded(child: DashboardScreen(onVoiceTap: openVoiceAssistant)),
@@ -148,24 +133,16 @@ class _MainScreenState extends State<MainScreen> {
         ],
       ),
 
-      // BUSINESS LEDGER
       const TransactionsScreen(),
 
-      // UDHAAR MANAGER
       const UdhaarScreen(),
 
-      // INVENTORY MANAGEMENT
       const InventoryScreen(),
 
-      // REPORTS AND ANALYTICS
       const ReportsScreen(),
     ];
 
     return Scaffold(
-      // =====================================
-      // APPLICATION BAR
-      // =====================================
-
       appBar: AppBar(
         title: const Text(
           'BoloBusiness',
@@ -174,8 +151,6 @@ class _MainScreenState extends State<MainScreen> {
         ),
 
         actions: [
-          // NOTIFICATION BUTTON
-
           IconButton(
             tooltip: 'Notifications',
 
@@ -200,9 +175,6 @@ class _MainScreenState extends State<MainScreen> {
         ],
       ),
 
-      // =====================================
-      // SCREEN MANAGEMENT
-      // =====================================
       body: IndexedStack(
         index: selectedIndex,
 
@@ -214,9 +186,6 @@ class _MainScreenState extends State<MainScreen> {
         ),
       ),
 
-      // =====================================
-      // BOTTOM NAVIGATION
-      // =====================================
       bottomNavigationBar: NavigationBar(
         selectedIndex: selectedIndex,
 
@@ -265,106 +234,6 @@ class _MainScreenState extends State<MainScreen> {
             label: 'Reports',
           ),
         ],
-      ),
-    );
-  }
-}
-
-// =====================================
-// VOICE ASSISTANT PLACEHOLDER
-// =====================================
-
-class VoicePage extends StatelessWidget {
-  const VoicePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Bolo Assistant')),
-
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-
-            children: [
-              Container(
-                width: 150,
-                height: 150,
-
-                decoration: const BoxDecoration(
-                  color: AppColors.lightGreen,
-                  shape: BoxShape.circle,
-                ),
-
-                child: const Icon(
-                  Icons.mic_rounded,
-                  size: 85,
-                  color: AppColors.green,
-                ),
-              ),
-
-              const SizedBox(height: 28),
-
-              const Text(
-                'Bolo Assistant',
-
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.navy,
-                ),
-              ),
-
-              const SizedBox(height: 12),
-
-              const Text(
-                'How can I help your business?',
-
-                textAlign: TextAlign.center,
-
-                style: TextStyle(fontSize: 18, color: AppColors.textDark),
-              ),
-
-              const SizedBox(height: 20),
-
-              const Text(
-                'বাংলা • हिंदी • English',
-
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.green,
-                ),
-              ),
-
-              const SizedBox(height: 24),
-
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 12,
-                ),
-
-                decoration: BoxDecoration(
-                  color: Colors.white,
-
-                  borderRadius: BorderRadius.circular(12),
-                ),
-
-                child: const Text(
-                  'Voice integration coming soon',
-
-                  textAlign: TextAlign.center,
-
-                  style: TextStyle(color: AppColors.textLight, fontSize: 13),
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
